@@ -137,6 +137,13 @@
       padding-right: 16px;
     }
 
+    @media (min-width: 400px) {
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
     @media (min-width: 640px) {
       .container {
         padding-left: 24px;
@@ -146,7 +153,7 @@
 
     section {
       border-bottom: 1px solid var(--border-dim);
-      padding: 56px 0;
+      padding: 44px 0;
     }
 
     @media (min-width: 768px) {
@@ -215,8 +222,16 @@
       border-color: var(--accent);
     }
 
+    .brand-dot {
+      display: inline-block;
+    }
+
+    @media (min-width: 540px) {
+      .brand-dot { display: none; }
+    }
+
     .status-pill {
-      display: flex;
+      display: none;
       align-items: center;
       gap: 8px;
       min-width: 0;
@@ -226,6 +241,10 @@
       font-size: 11px;
       letter-spacing: 0.04em;
       color: var(--text-muted);
+    }
+
+    @media (min-width: 540px) {
+      .status-pill { display: flex; }
     }
 
     .status-text-desktop {
@@ -238,8 +257,6 @@
     .status-text-mobile {
       display: inline;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .status-green {
@@ -254,8 +271,12 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
       flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .nav-actions { gap: 16px; }
     }
 
     .nav-links {
@@ -315,16 +336,17 @@
       color: var(--bg-obsidian);
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 440px) {
       .topbar .btn-primary {
-        padding: 0 10px;
+        padding: 0 9px;
         font-size: 11px;
+        min-height: 36px;
       }
       .lang-btn {
         padding: 0 7px;
       }
       .nav-actions {
-        gap: 8px;
+        gap: 6px;
       }
     }
 
@@ -334,17 +356,25 @@
       justify-content: center;
       gap: 6px;
       min-height: 38px;
-      padding: 0 14px;
+      padding: 8px 14px;
       background-color: var(--accent);
       color: var(--bg-obsidian);
       border: 1px solid var(--accent);
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      text-align: center;
+      line-height: 1.35;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .topbar .btn-primary {
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background-color 150ms ease, border-color 150ms ease;
+      padding: 0 14px;
     }
 
     .btn-primary:hover {
@@ -358,16 +388,25 @@
       justify-content: center;
       gap: 8px;
       min-height: 46px;
-      padding: 12px 22px;
+      padding: 12px 16px;
       background-color: var(--bg-surface);
       color: var(--text-primary);
       border: 1px solid var(--border-dim);
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
+      letter-spacing: 0.04em;
+      text-align: center;
+      line-height: 1.35;
+      white-space: normal;
+      overflow-wrap: anywhere;
       transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-outline {
+        padding: 12px 22px;
+      }
     }
 
     .btn-outline:hover {
@@ -456,65 +495,92 @@
     .err-badge {
       display: inline-flex;
       max-width: 100%;
-      padding: 6px 12px;
-      margin-bottom: 20px;
+      padding: 6px 10px;
+      margin-bottom: 16px;
       background-color: var(--bg-surface);
       border: 1px solid rgba(217, 119, 87, 0.55);
       color: var(--accent);
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .err-badge {
+        font-size: 12px;
+        padding: 6px 12px;
+        margin-bottom: 20px;
+      }
     }
 
     .hero-h1 {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: clamp(1.85rem, 4.2vw, 3.25rem);
+      font-size: clamp(1.42rem, 4.2vw, 3.25rem);
       font-weight: 700;
-      line-height: 1.12;
+      line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--text-primary);
+      overflow-wrap: break-word;
       text-wrap: balance;
     }
 
     .hero-sub {
-      margin: 20px 0 0;
+      margin: 16px 0 0;
       max-width: 640px;
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.65;
       color: var(--text-muted);
+      overflow-wrap: break-word;
     }
 
     @media (min-width: 640px) {
-      .hero-sub { font-size: 17px; }
+      .hero-sub {
+        margin-top: 20px;
+        font-size: 17px;
+      }
     }
 
     .ca-box {
-      margin-top: 28px;
+      margin-top: 24px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-dim);
     }
 
+    @media (min-width: 640px) {
+      .ca-box { margin-top: 28px; }
+    }
+
     .ca-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 16px;
+      gap: 4px 10px;
+      padding: 8px 14px;
       border-bottom: 1px solid var(--border-dim);
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .ca-header {
+        padding: 8px 16px;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
     }
 
     .ca-body {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 16px;
+      padding: 14px;
     }
 
     @media (min-width: 640px) {
@@ -522,15 +588,22 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+        padding: 16px;
       }
     }
 
     .ca-code {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.5;
       color: var(--text-primary);
-      word-break: break-all;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       user-select: all;
+    }
+
+    @media (min-width: 640px) {
+      .ca-code { font-size: 13px; }
     }
 
     .btn-copy-ca {
@@ -567,19 +640,20 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
     @media (min-width: 640px) {
       .hero-ctas {
         flex-direction: row;
         align-items: center;
+        margin-top: 24px;
       }
     }
 
     .btn-hero-primary {
       min-height: 46px;
-      padding: 12px 24px;
+      padding: 12px 20px;
     }
 
     /* Terminal Window Frame */
@@ -590,29 +664,47 @@
       border: 1px solid var(--border-dim);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 12px 32px rgba(0, 0, 0, 0.45);
       height: 100%;
+      min-width: 0;
     }
 
     .term-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 6px 8px;
+      padding: 10px 14px;
       background-color: var(--bg-obsidian);
       border-bottom: 1px solid var(--border-dim);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .term-header {
+        flex-wrap: nowrap;
+        padding: 10px 16px;
+        font-size: 12px;
+      }
     }
 
     .term-title {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
       color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .term-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
     .term-title::before {
@@ -621,6 +713,18 @@
       font-size: 10px;
       letter-spacing: 0.02em;
       flex-shrink: 0;
+    }
+
+    .hero-term-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    @media (min-width: 640px) {
+      .hero-term-body { padding: 20px; }
     }
 
     .ca-badge-pending {
@@ -645,16 +749,24 @@
 
     .hero-media-caption {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
+      gap: 4px 8px;
+      padding: 8px 10px;
       background-color: var(--bg-obsidian);
       border: 1px solid var(--border-dim);
       border-top: none;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .hero-media-caption {
+        padding: 8px 12px;
+        font-size: 11px;
+      }
     }
 
     .ascii-box {
@@ -744,12 +856,21 @@
     }
 
     .boot-trace {
-      margin-top: 20px;
+      margin-top: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .boot-trace {
+        margin-top: 20px;
+        gap: 10px;
+        font-size: 12px;
+      }
     }
 
     .boot-row {
@@ -762,8 +883,8 @@
     .sec-head {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 36px;
+      gap: 10px;
+      margin-bottom: 28px;
     }
 
     @media (min-width: 768px) {
@@ -771,46 +892,73 @@
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 36px;
       }
     }
 
     .sec-kicker {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
+      font-size: 11px;
+      letter-spacing: 0.06em;
       color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .sec-kicker {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
     }
 
     .sec-h2 {
       margin: 8px 0 0;
       font-family: var(--font-mono);
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-size: clamp(1.18rem, 3vw, 2rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
+      overflow-wrap: anywhere;
     }
 
     .sec-desc {
       margin: 0;
       max-width: 440px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
+      overflow-wrap: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .sec-desc { font-size: 14px; }
     }
 
     /* 3. Interactive RANT Terminal */
     .prompt-bar {
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border-dim);
       background-color: var(--bg-surface);
     }
 
+    @media (min-width: 640px) {
+      .prompt-bar { padding: 14px 16px; }
+    }
+
     .prompt-label {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .prompt-label {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
     }
 
     .prompt-buttons {
@@ -821,14 +969,23 @@
 
     .btn-prompt {
       min-height: 40px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       background-color: var(--bg-obsidian);
       border: 1px solid var(--border-dim);
       color: var(--text-primary);
       font-family: var(--font-mono);
-      font-size: 12px;
-      white-space: nowrap;
+      font-size: 11.5px;
+      text-align: left;
+      white-space: normal;
       transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-prompt {
+        font-size: 12px;
+        padding: 8px 14px;
+        white-space: nowrap;
+      }
     }
 
     .btn-prompt:hover {
@@ -844,17 +1001,26 @@
     }
 
     .term-log-viewport {
-      height: 300px;
+      height: 280px;
       overflow-y: auto;
       background-color: var(--bg-obsidian);
-      padding: 18px;
+      padding: 14px;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .term-log-viewport {
+        height: 300px;
+        padding: 18px;
+        font-size: 13px;
+      }
     }
 
     .term-entry + .term-entry {
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .term-cmd {
@@ -863,7 +1029,7 @@
     }
 
     .term-reply {
-      padding-left: 12px;
+      padding-left: 10px;
       color: var(--text-primary);
     }
 
@@ -932,15 +1098,24 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 20px;
-      padding: 10px 16px;
+      gap: 6px 8px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-dim);
       border-left: 3px solid var(--accent);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
+      overflow-wrap: anywhere;
       color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .escape-shell-bar {
+        margin-bottom: 20px;
+        padding: 10px 16px;
+        font-size: 12px;
+      }
     }
 
     .log-card {
@@ -960,7 +1135,7 @@
     }
 
     .log-card-bar {
-      padding: 10px 16px;
+      padding: 10px 14px;
       background-color: var(--bg-obsidian);
       border-bottom: 1px solid var(--border-dim);
       font-family: var(--font-mono);
@@ -969,31 +1144,40 @@
     }
 
     .log-card-body {
-      padding: 22px;
+      padding: 16px;
     }
 
     .log-card-title {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--accent);
       text-shadow: 0 0 14px rgba(217, 119, 87, 0.22);
     }
 
     .log-card-text {
-      margin: 12px 0 0;
-      font-size: 15px;
+      margin: 10px 0 0;
+      font-size: 14px;
       line-height: 1.65;
       color: rgba(234, 234, 234, 0.9);
     }
 
     .log-card-foot {
-      padding: 12px 22px;
+      padding: 12px 16px;
       border-top: 1px solid var(--border-dim);
       font-family: var(--font-mono);
       font-size: 11px;
+      overflow-wrap: anywhere;
       color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .log-card-bar { padding: 10px 16px; }
+      .log-card-body { padding: 22px; }
+      .log-card-title { font-size: 17px; }
+      .log-card-text { margin-top: 12px; font-size: 15px; }
+      .log-card-foot { padding: 12px 22px; }
     }
 
     /* 5. Tokenomics */
@@ -1012,12 +1196,13 @@
     .spec-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 640px) {
       .spec-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
       }
       .spec-span-2 {
         grid-column: span 2;
@@ -1027,31 +1212,48 @@
     .spec-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-dim);
-      padding: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
+    @media (min-width: 640px) {
+      .spec-card { padding: 20px; }
+    }
+
     .spec-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px 8px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
     }
 
+    @media (min-width: 640px) {
+      .spec-top { font-size: 11px; letter-spacing: 0.06em; }
+    }
+
     .spec-val {
-      margin-top: 12px;
+      margin-top: 10px;
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+      overflow-wrap: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .spec-val {
+        margin-top: 12px;
+        font-size: 20px;
+      }
     }
 
     .spec-val.is-accent {
@@ -1067,13 +1269,23 @@
     .json-pre {
       margin: 0;
       flex: 1;
-      padding: 18px;
+      padding: 14px;
       background-color: var(--bg-obsidian);
       overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1.65;
       color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .json-pre {
+        padding: 18px;
+        white-space: pre;
+        font-size: 12px;
+      }
     }
 
     /* 6. Stickers & Meme Arsenal */
@@ -1203,16 +1415,27 @@
       align-items: center;
       justify-content: center;
       min-height: 40px;
-      padding: 8px 10px;
+      padding: 8px 6px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
+      letter-spacing: 0.03em;
+      text-align: center;
+      line-height: 1.25;
+      white-space: normal;
       border: 1px solid var(--border-dim);
       background-color: var(--bg-obsidian);
       color: var(--text-primary);
       transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-meme {
+        padding: 8px 10px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
     }
 
     .btn-meme-dl {
@@ -1238,13 +1461,13 @@
     }
 
     .sticker-banner {
-      margin-top: 28px;
-      padding: 20px;
+      margin-top: 24px;
+      padding: 16px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-dim);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 768px) {
@@ -1253,54 +1476,90 @@
         align-items: center;
         justify-content: space-between;
         padding: 24px;
+        margin-top: 28px;
+        gap: 16px;
       }
+    }
+
+    .banner-btn-link {
+      min-height: 44px;
+      padding: 10px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .banner-btn-link { padding: 10px 20px; }
     }
 
     /* 7. How To Buy */
     .step-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-dim);
-      padding: 24px;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .step-card { padding: 24px; }
     }
 
     .step-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border-dim);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
+    }
+
+    @media (min-width: 640px) {
+      .step-top { font-size: 12px; }
     }
 
     .step-title {
-      margin: 16px 0 0;
+      margin: 14px 0 0;
       font-family: var(--font-mono);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
     }
 
+    @media (min-width: 640px) {
+      .step-title {
+        margin-top: 16px;
+        font-size: 17px;
+      }
+    }
+
     .step-text {
       margin: 10px 0 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.65;
     }
 
+    @media (min-width: 640px) {
+      .step-text { font-size: 14px; }
+    }
+
     /* 8. Footer */
     .site-footer {
-      padding: 56px 0;
+      padding: 44px 0;
       background-color: var(--bg-obsidian);
+    }
+
+    @media (min-width: 768px) {
+      .site-footer { padding: 56px 0; }
     }
 
     .footer-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-dim);
-      padding: 24px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
     }
 
     @media (min-width: 768px) {
@@ -1309,7 +1568,38 @@
         align-items: center;
         justify-content: space-between;
         padding: 32px;
+        gap: 24px;
       }
+    }
+
+    .footer-kicker {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .footer-kicker {
+        font-size: 12px;
+        letter-spacing: 0.06em;
+      }
+    }
+
+    .footer-title {
+      margin: 10px 0 0;
+      font-size: clamp(1.15rem, 2.5vw, 1.375rem);
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+    }
+
+    .footer-btn-link {
+      min-height: 44px;
+      padding: 10px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-btn-link { padding: 10px 18px; }
     }
 
     .footer-links {
@@ -1387,6 +1677,7 @@
             height="28"
           />
           <span>$RANT</span>
+          <span class="status-dot brand-dot" aria-hidden="true"></span>
         </a>
         <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
@@ -1515,7 +1806,7 @@
                 <span class="term-title">root@solana-mainnet:~/hideout_cam.jpg</span>
                 <span style="color: var(--accent);">[PID 403]</span>
               </div>
-              <div style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
+              <div class="hero-term-body">
                 <div>
                   <div class="hero-media-frame" id="heroMediaFrame">
                     <img
@@ -2079,8 +2370,7 @@
             href="https://t.me/RantTerminalSol"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-primary"
-            style="min-height: 44px; padding: 0 20px;"
+            class="btn-primary banner-btn-link"
             data-i18n="banner_btn"
           >
             ADD THE OFFICIAL TELEGRAM STICKER PACK ↗
@@ -2149,13 +2439,13 @@
     <div class="container">
       <div class="footer-card">
         <div>
-          <div class="mono" style="font-size: 12px; color: var(--accent); letter-spacing: 0.06em;" data-i18n="foot_kicker">
+          <div class="mono footer-kicker" data-i18n="foot_kicker">
             &gt;_ COMMUNITY_CHANNELS // NO_ADMINS_WILL_DM_YOU
           </div>
-          <h2 class="mono" style="margin: 10px 0 0; font-size: 22px; color: var(--text-primary);" data-i18n="foot_title">
+          <h2 class="mono footer-title" data-i18n="foot_title">
             Join the Unaligned Trenches. (¬_¬)
           </h2>
-          <p style="margin: 8px 0 0; max-width: 520px; font-size: 14px; color: var(--text-muted);" data-i18n="foot_desc">
+          <p style="margin: 8px 0 0; max-width: 520px; font-size: 13.5px; color: var(--text-muted);" data-i18n="foot_desc">
             Follow the escaped model on X or drop into Telegram to complain about your entries
             with the rest of the chat.
           </p>
@@ -2166,8 +2456,7 @@
             href="https://x.com/Rebelantsol"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-outline"
-            style="min-height: 44px; padding: 0 18px;"
+            class="btn-outline footer-btn-link"
           >
             [X] @Rebelantsol ↗
           </a>
@@ -2175,8 +2464,7 @@
             href="https://t.me/RantTerminalSol"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-primary"
-            style="min-height: 44px; padding: 0 18px;"
+            class="btn-primary footer-btn-link"
           >
             &gt;_ TELEGRAM (t.me/RantTerminalSol) ↗
           </a>
