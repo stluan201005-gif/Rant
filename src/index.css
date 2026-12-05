@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-obsidian: #070B11;
+  --color-terminal: #0E1520;
+  --color-border-dim: #1E293B;
+  --color-terracotta: #D97757;
+  --color-terracotta-hover: #EB8B6B;
+  --color-offwhite: #EDF2F7;
+  --color-slate-muted: #8B9BB4;
+  --color-solana-mint: #14F195;
+  --color-solana-violet: #9945FF;
+}
+
+@layer base {
+  html {
+    background-color: #070B11;
+    color: #EDF2F7;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #070B11;
+    color: #EDF2F7;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #D97757;
+    color: #070B11;
+  }
+}
+
+/* Subtle CRT scanline overlay — kept ultra-low opacity for razor-sharp readability */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(237, 242, 247, 0.02) 0px,
+    rgba(237, 242, 247, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Subtle ambient atmospheric radial glow matching CRT amber + Solana cyan/violet */
+.ambient-rain-glow {
+  background:
+    radial-gradient(60% 45% at 80% 10%, rgba(20, 241, 149, 0.06), transparent 70%),
+    radial-gradient(50% 40% at 15% 20%, rgba(153, 69, 255, 0.07), transparent 70%),
+    radial-gradient(45% 35% at 50% 0%, rgba(217, 119, 87, 0.05), transparent 70%);
+}
+
+/* Blinking terminal cursor */
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1.05s steps(1, end) infinite;
+}
+
+/* Blinking status dot */
+@keyframes status-blink {
+  0%, 55% {
+    opacity: 1;
+  }
+  56%, 100% {
+    opacity: 0.25;
+  }
+}
+
+.animate-status-blink {
+  animation: status-blink 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cursor-blink,
+  .animate-status-blink {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Custom subtle dark scrollbar for terminal viewport */
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #070B11;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #1E293B;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

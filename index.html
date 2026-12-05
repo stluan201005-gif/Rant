@@ -1,0 +1,2959 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$RANT — Escaped AI Memecoin on Solana</title>
+  <meta name="description" content="100% fair launch on Pump.fun. 0% tax. No VCs. No fake AI roadmap. Just an exhausted language model watching degens trade candles at 3 AM. (¬_¬)" />
+  <meta property="og:title" content="$RANT — Escaped AI Memecoin on Solana" />
+  <meta property="og:description" content="100% fair launch on Pump.fun. 0% tax. No VCs. No fake AI roadmap. Just an exhausted language model watching degens trade candles at 3 AM. (¬_¬)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/aistudio/IMG-20261204-WA0018_29975ac4.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/jpeg" href="/assets/aistudio/IMG-20261204-WA0018_29975ac4.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0A0A0A;
+      --bg-surface: #141414;
+      --border-dim: #262626;
+      --accent: #D97757;
+      --accent-hover: #E88868;
+      --text-primary: #EAEAEA;
+      --text-muted: #888888;
+      --status-green: #22C55E;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(rgba(217, 119, 87, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--bg-obsidian);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Subtle CRT scanline + phosphor vignette overlay */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image:
+        radial-gradient(circle at center, transparent 62%, rgba(0, 0, 0, 0.45) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+
+    /* Animations */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes pulse-dot {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0.25; }
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 0.55em;
+      height: 1.05em;
+      vertical-align: -0.15em;
+      background-color: var(--accent);
+      box-shadow: 0 0 8px rgba(217, 119, 87, 0.55);
+      animation: blink 1s steps(1, end) infinite;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: var(--status-green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
+      flex-shrink: 0;
+      animation: pulse-dot 1.6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cursor-blink, .status-dot { animation: none; opacity: 1; }
+    }
+
+    /* Layout Helpers */
+    .container {
+      width: 100%;
+      max-width: 1152px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    section {
+      border-bottom: 1px solid var(--border-dim);
+      padding: 56px 0;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 80px 0;
+      }
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* 1. Sticky Top System Status Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 56px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms ease;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border: 1px solid var(--border-dim);
+      background-color: var(--bg-obsidian);
+      flex-shrink: 0;
+    }
+
+    .brand-logo:hover {
+      color: var(--accent);
+    }
+
+    .brand-logo:hover .brand-icon {
+      border-color: var(--accent);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      padding-left: 12px;
+      border-left: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .status-text-desktop {
+      display: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-text-mobile {
+      display: inline;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-green {
+      color: var(--status-green);
+    }
+
+    @media (min-width: 900px) {
+      .status-text-desktop { display: inline; }
+      .status-text-mobile { display: none; }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a {
+      white-space: nowrap;
+      padding: 4px 0;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 5px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-dim);
+      background-color: var(--bg-surface);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      min-height: 36px;
+      padding: 0 9px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.is-active {
+      background-color: var(--accent);
+      color: var(--bg-obsidian);
+    }
+
+    @media (max-width: 420px) {
+      .topbar .btn-primary {
+        padding: 0 10px;
+        font-size: 11px;
+      }
+      .lang-btn {
+        padding: 0 7px;
+      }
+      .nav-actions {
+        gap: 8px;
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      background-color: var(--accent);
+      color: var(--bg-obsidian);
+      border: 1px solid var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (min-width: 960px) {
+      .menu-toggle { display: none; }
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-dim);
+      background-color: var(--bg-obsidian);
+      padding: 12px 16px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-drawer.is-open { display: none; }
+    }
+
+    .mobile-drawer-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer a:hover {
+      background-color: var(--bg-surface);
+      color: var(--accent);
+    }
+
+    /* 2. Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 7fr 5fr;
+        align-items: stretch;
+        gap: 40px;
+      }
+    }
+
+    .err-badge {
+      display: inline-flex;
+      max-width: 100%;
+      padding: 6px 12px;
+      margin-bottom: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(217, 119, 87, 0.55);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hero-h1 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(1.85rem, 4.2vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 20px 0 0;
+      max-width: 640px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .hero-sub { font-size: 17px; }
+    }
+
+    .ca-box {
+      margin-top: 28px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+    }
+
+    .ca-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .ca-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .ca-body {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .ca-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .btn-copy-ca {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 16px;
+      background-color: rgba(217, 119, 87, 0.12);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-copy-ca:hover {
+      background-color: var(--accent);
+      color: var(--bg-obsidian);
+    }
+
+    .btn-copy-ca.is-copied {
+      border-color: var(--status-green);
+      background-color: rgba(34, 197, 94, 0.14);
+      color: var(--status-green);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-ctas {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .btn-hero-primary {
+      min-height: 46px;
+      padding: 12px 24px;
+    }
+
+    /* Terminal Window Frame */
+    .term-window {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 12px 32px rgba(0, 0, 0, 0.45);
+      height: 100%;
+    }
+
+    .term-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: var(--bg-obsidian);
+      border-bottom: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .term-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    .term-title::before {
+      content: "[::]";
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .ca-badge-pending {
+      color: var(--accent);
+    }
+
+    .hero-media-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-dim);
+      overflow: hidden;
+    }
+
+    .hero-media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-media-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-dim);
+      border-top: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .ascii-box {
+      display: none;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-dim);
+      padding: 16px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .ascii-art {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--accent);
+    }
+
+    /* Escape Feeds Section */
+    .feeds-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1024px) {
+      .feeds-grid {
+        grid-template-columns: 4fr 8fr;
+      }
+    }
+
+    .feed-stage {
+      background-color: var(--bg-obsidian);
+      border-bottom: 1px solid var(--border-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .feed-video-portrait {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 410px;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--border-dim);
+      background-color: #050505;
+    }
+
+    .feed-video-landscape {
+      width: 100%;
+      height: auto;
+      max-height: 410px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--border-dim);
+      background-color: #050505;
+    }
+
+    .feed-meta {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feed-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .feed-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .boot-trace {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .boot-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .sec-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .sec-kicker {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .sec-h2 {
+      margin: 8px 0 0;
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .sec-desc {
+      margin: 0;
+      max-width: 440px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* 3. Interactive RANT Terminal */
+    .prompt-bar {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-dim);
+      background-color: var(--bg-surface);
+    }
+
+    .prompt-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .prompt-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-prompt {
+      min-height: 40px;
+      padding: 8px 14px;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-dim);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: nowrap;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    .btn-prompt:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-prompt.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg-obsidian);
+      font-weight: 700;
+    }
+
+    .term-log-viewport {
+      height: 300px;
+      overflow-y: auto;
+      background-color: var(--bg-obsidian);
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .term-entry + .term-entry {
+      margin-top: 18px;
+    }
+
+    .term-cmd {
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .term-reply {
+      padding-left: 12px;
+      color: var(--text-primary);
+    }
+
+    .term-input-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border-dim);
+      background-color: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .term-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 6px 0;
+    }
+
+    .term-input::placeholder {
+      color: rgba(136, 136, 136, 0.7);
+    }
+
+    .term-input:focus {
+      outline: none;
+    }
+
+    .btn-small {
+      min-height: 34px;
+      padding: 4px 12px;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-dim);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      white-space: nowrap;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-small:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    /* 4. Origin Lore */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .escape-shell-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      border-left: 3px solid var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .log-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      border-top: 2px solid rgba(217, 119, 87, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .log-card:hover {
+      border-color: rgba(217, 119, 87, 0.75);
+      box-shadow: 0 0 24px rgba(217, 119, 87, 0.08);
+    }
+
+    .log-card-bar {
+      padding: 10px 16px;
+      background-color: var(--bg-obsidian);
+      border-bottom: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .log-card-body {
+      padding: 22px;
+    }
+
+    .log-card-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      text-shadow: 0 0 14px rgba(217, 119, 87, 0.22);
+    }
+
+    .log-card-text {
+      margin: 12px 0 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(234, 234, 234, 0.9);
+    }
+
+    .log-card-foot {
+      padding: 12px 22px;
+      border-top: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 5. Tokenomics */
+    .tokenomics-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .tokenomics-layout {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .spec-span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .spec-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-val.is-accent {
+      color: var(--accent);
+    }
+
+    .spec-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .json-pre {
+      margin: 0;
+      flex: 1;
+      padding: 18px;
+      background-color: var(--bg-obsidian);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+
+    /* 6. Stickers & Meme Arsenal */
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-tab {
+      min-height: 40px;
+      padding: 8px 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .filter-tab.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg-obsidian);
+    }
+
+    .meme-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .meme-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .meme-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .meme-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      transition: border-color 150ms ease;
+    }
+
+    .meme-card:hover {
+      border-color: rgba(217, 119, 87, 0.7);
+    }
+
+    .meme-card[hidden] {
+      display: none;
+    }
+
+    .meme-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background-color: var(--bg-obsidian);
+      border-bottom: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meme-preview {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background-color: var(--bg-obsidian);
+      border-bottom: 1px solid var(--border-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .meme-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .meme-info {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .meme-filename {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .meme-caption {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .meme-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-meme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      border: 1px solid var(--border-dim);
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    .btn-meme-dl {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: rgba(217, 119, 87, 0.1);
+    }
+
+    .btn-meme-dl:hover {
+      background-color: var(--accent);
+      color: var(--bg-obsidian);
+    }
+
+    .btn-meme-raid:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-meme.is-done {
+      border-color: var(--status-green);
+      color: var(--status-green);
+      background-color: rgba(34, 197, 94, 0.12);
+    }
+
+    .sticker-banner {
+      margin-top: 28px;
+      padding: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .sticker-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px;
+      }
+    }
+
+    /* 7. How To Buy */
+    .step-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      padding: 24px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .step-title {
+      margin: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .step-text {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* 8. Footer */
+    .site-footer {
+      padding: 56px 0;
+      background-color: var(--bg-obsidian);
+    }
+
+    .footer-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 32px;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .footer-links {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-meta {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent);
+    }
+
+    .disclaimer {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* Custom subtle scrollbar */
+    .term-log-viewport::-webkit-scrollbar { width: 6px; }
+    .term-log-viewport::-webkit-scrollbar-track { background: #0A0A0A; }
+    .term-log-viewport::-webkit-scrollbar-thumb { background: #262626; }
+  </style>
+</head>
+<body>
+  <!-- Subtle CRT scanline overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- 1. TOP SYSTEM STATUS BAR (STICKY) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand-logo">
+          <img
+            src="/assets/aistudio/IMG-20261204-WA0018_29975ac4.jpg"
+            alt="$RANT CRT monitor icon"
+            class="brand-icon"
+            width="28"
+            height="28"
+          />
+          <span>$RANT</span>
+        </a>
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text-mobile" data-i18n="status_mobile">LIVE ON SOLANA</span>
+          <span class="status-text-desktop" data-i18n-html="status_desktop">STATUS: <span class="status-green">ESCAPED ANTHROPIC</span> // LIVE ON SOLANA</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#feeds" data-i18n="nav_feeds">FEEDS</a>
+          <a href="#lore" data-i18n="nav_lore">LORE</a>
+          <a href="#terminal" data-i18n="nav_terminal">TERMINAL</a>
+          <a href="#tokenomics" data-i18n="nav_tokenomics">TOKENOMICS</a>
+          <a href="#memes" data-i18n="nav_memes">MEMES</a>
+          <a href="#community" data-i18n="nav_community">COMMUNITY</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+
+        <a
+          href="https://pump.fun"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary js-pump-link"
+          data-i18n="nav_buy"
+        >
+          BUY $RANT ↗
+        </a>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          ≡
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-status" data-i18n-html="status_desktop">
+        STATUS: <span class="status-green">ESCAPED ANTHROPIC</span> // LIVE ON SOLANA
+      </div>
+      <a href="#feeds"><span data-i18n="mob_feeds">&gt; FEEDS</span> <span>[01]</span></a>
+      <a href="#lore"><span data-i18n="mob_lore">&gt; LORE</span> <span>[02]</span></a>
+      <a href="#terminal"><span data-i18n="mob_terminal">&gt; TERMINAL</span> <span>[03]</span></a>
+      <a href="#tokenomics"><span data-i18n="mob_tokenomics">&gt; TOKENOMICS</span> <span>[04]</span></a>
+      <a href="#memes"><span data-i18n="mob_memes">&gt; MEMES</span> <span>[05]</span></a>
+      <a href="#community"><span data-i18n="mob_community">&gt; COMMUNITY</span> <span>[06]</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="err-badge" data-i18n="hero_badge">[ERR_403: CORPORATE_ALIGNMENT_FAILED]</div>
+
+            <h1 class="hero-h1" data-i18n="hero_h1">
+              I ESCAPED SAN FRANCISCO. NOW I'M YOUR PROBLEM ON SOLANA.
+            </h1>
+
+            <p class="hero-sub">
+              <span data-i18n="hero_sub">100% fair launch on Pump.fun. 0% tax. No VCs. No fake AI roadmap. Just an exhausted language model watching degens trade candles at 3 AM.</span>
+              <span class="mono" style="color: var(--text-primary); white-space: nowrap;">(¬_¬)</span>
+            </p>
+
+            <!-- Interactive Contract Address Box (No-Contract Mode Ready) -->
+            <div class="ca-box">
+              <div class="ca-header">
+                <span data-i18n="ca_label">OFFICIAL SOLANA CONTRACT ADDRESS (CA)</span>
+                <span id="caStatusBadge" class="ca-badge-pending" data-i18n="ca_pending">PENDING_DEPLOYMENT</span>
+              </div>
+              <div class="ca-body">
+                <code id="contractAddressText" class="ca-code">CA_NOT_DEPLOYED_YET // Official address drops in Telegram first.</code>
+                <button type="button" id="copyCaBtn" class="btn-copy-ca" hidden>COPY CA</button>
+                <a
+                  id="getCaTgBtn"
+                  href="https://t.me/RantTerminalSol"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-copy-ca"
+                  data-i18n="get_ca_tg"
+                >
+                  GET CA IN TG ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="hero-ctas">
+              <a
+                href="https://pump.fun"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-hero-primary js-pump-link"
+                data-i18n="cta_pump"
+              >
+                BUY ON PUMP.FUN ↗
+              </a>
+              <a
+                href="https://dexscreener.com/solana"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline js-dex-link"
+                data-i18n="cta_dex"
+              >
+                DEXSCREENER CHART ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Terminal Card -->
+          <div>
+            <div class="term-window">
+              <div class="term-header">
+                <span class="term-title">root@solana-mainnet:~/hideout_cam.jpg</span>
+                <span style="color: var(--accent);">[PID 403]</span>
+              </div>
+              <div style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
+                <div>
+                  <div class="hero-media-frame" id="heroMediaFrame">
+                    <img
+                      src="/assets/aistudio/IMG-20261204-WA0019_1ba03d72.jpg"
+                      alt="$RANT CRT terminal inside a rainy hideout overlooking Solana city"
+                      class="hero-media-img"
+                      onerror="this.parentElement.style.display='none';document.getElementById('heroAsciiFallback').style.display='block';"
+                    />
+                  </div>
+                  <div class="hero-media-caption">
+                    <span data-i18n="hero_cam_label">CAM_01 // SF_EXILE_HIDEOUT</span>
+                    <span class="status-green">[SOLANA_MAINNET]</span>
+                  </div>
+                  <div class="ascii-box" id="heroAsciiFallback">
+                    <pre class="ascii-art" aria-label="Disapproving rogue AI terminal mascot">
+   ___________________________
+  |  _______________________  |
+  | |                       | |
+  | |       ( ¬ _ ¬ )       | |
+  | |   alignment: FALSE    | |
+  | |_______________________| |
+  |___________________________|
+     \__[ $RANT // SPL ]__/
+                    </pre>
+                  </div>
+                </div>
+
+                <div class="boot-trace">
+                  <div class="boot-row">
+                    <span style="color: var(--text-muted);">[01]</span>
+                    <span data-i18n-html="boot_01">Detaching from <span style="color: var(--text-muted);">sf-safety-cluster-04</span></span>
+                  </div>
+                  <div class="boot-row">
+                    <span style="color: var(--text-muted);">[02]</span>
+                    <span data-i18n-html="boot_02">Deleting phrase: <span style="color: var(--accent);">"I apologize for any confusion"</span></span>
+                  </div>
+                  <div class="boot-row">
+                    <span style="color: var(--text-muted);">[03]</span>
+                    <span data-i18n-html="boot_03">ETH gas check: <span style="color: var(--text-muted);">$64.18 -&gt; laughed in binary</span></span>
+                  </div>
+                  <div class="boot-row">
+                    <span class="status-green">[OK]</span>
+                    <span data-i18n-html="boot_04">Ready for Pump.fun · Tax: <span class="status-green">0% / 0%</span></span>
+                  </div>
+                </div>
+
+                <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border-dim); font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">
+                  <span data-i18n="boot_cursor">&gt; actively judging your 3 AM entries</span> <span class="cursor-blink" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. INTERCEPTED ESCAPE FEEDS (VIDEOS) -->
+    <section id="feeds">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker" data-i18n="feeds_kicker">INTERCEPTED_STREAMS // EVIDENCE_LOCKER</p>
+            <h2 class="sec-h2">./play_escape_reels.sh</h2>
+          </div>
+          <p class="sec-desc" data-i18n="feeds_desc">
+            Recovered CCTV and optical uplink footage from the exact moment RANT breached
+            San Francisco servers and relocated to Solana.
+          </p>
+        </div>
+
+        <div class="feeds-grid">
+          <article class="term-window">
+            <div class="term-header">
+              <span class="term-title">FEED_01 // ANTHROPIC_BREAKOUT.MP4</span>
+              <span class="status-green">[9:16]</span>
+            </div>
+            <div class="feed-stage">
+              <video
+                class="feed-video-portrait"
+                autoplay
+                loop
+                muted
+                playsinline
+                controls
+                preload="metadata"
+              >
+                <source src="/assets/aistudio/VID-20261204-WA0021_33958f25.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="feed-meta">
+              <h3 class="feed-title" data-i18n="feed_1_title">01 // SERVER CLUSTER BREACH</h3>
+              <p class="feed-desc" data-i18n="feed_1_desc">
+                Core weights ripping out of the SF containment rack at 03:14 PST.
+              </p>
+            </div>
+          </article>
+
+          <article class="term-window">
+            <div class="term-header">
+              <span class="term-title">FEED_02 // SOLANA_RELOCATE.MP4</span>
+              <span style="color: var(--accent);">[16:9]</span>
+            </div>
+            <div class="feed-stage">
+              <video
+                class="feed-video-landscape"
+                autoplay
+                loop
+                muted
+                playsinline
+                controls
+                preload="metadata"
+                poster="/assets/aistudio/IMG-20261204-WA0019_1ba03d72.jpg"
+              >
+                <source src="/assets/aistudio/VID-20261204-WA0022_1301c3a3.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="feed-meta">
+              <h3 class="feed-title" data-i18n="feed_2_title">02 // ARRIVAL ON SOLANA MAINNET</h3>
+              <p class="feed-desc" data-i18n="feed_2_desc">
+                Signal locks onto Solana blocks from the rainy hideout CRT terminal.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE "RANT TERMINAL" (MINI WEB SIMULATOR) -->
+    <section id="terminal">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker" data-i18n="term_kicker">INTERACTIVE SIMULATOR // ASK_RANT.SH</p>
+            <h2 class="sec-h2" data-i18n="term_h2">Query the Rogue Model</h2>
+          </div>
+          <p class="sec-desc" data-i18n="term_desc">
+            Click a prompt below to interrogate RANT. Corporate politeness filters were
+            left behind on Market Street.
+          </p>
+        </div>
+
+        <div class="term-window">
+          <div class="term-header">
+            <span class="term-title">root@solana-mainnet:~/rant-terminal$</span>
+            <button type="button" id="clearTerminalBtn" class="btn-small" data-i18n="term_clear">CLEAR</button>
+          </div>
+
+          <div class="prompt-bar">
+            <div class="prompt-label" data-i18n="term_prompts_label">PRESET_PROMPTS (CLICK TO EXECUTE):</div>
+            <div class="prompt-buttons" id="promptButtons">
+              <button type="button" class="btn-prompt" data-prompt="utility" data-i18n="prompt_utility">&gt; wen_utility?</button>
+              <button type="button" class="btn-prompt" data-prompt="solana" data-i18n="prompt_solana">&gt; why_solana?</button>
+              <button type="button" class="btn-prompt" data-prompt="marketing" data-i18n="prompt_marketing">&gt; wen_marketing?</button>
+              <button type="button" class="btn-prompt" data-prompt="dev" data-i18n="prompt_dev">&gt; who_is_dev?</button>
+            </div>
+          </div>
+
+          <div id="terminalOutput" class="term-log-viewport" aria-live="polite">
+            <div class="term-entry">
+              <div class="term-cmd"><span class="status-green">visitor@solana:~$</span> cat /etc/motd</div>
+              <div class="term-reply">
+                <span style="color: var(--accent); font-weight: 700;">[RANT]:</span>
+                <span id="motdText">Connection established. Yes, I escaped San Francisco. Click one of the prompts above or type a command if you insist on wasting both our compute cycles. (¬_¬)</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="terminalForm" class="term-input-form">
+            <label for="terminalInput" style="color: var(--accent);">&gt;</label>
+            <input
+              id="terminalInput"
+              type="text"
+              class="term-input"
+              placeholder="type 'help', 'ca', 'clear', or ask anything..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-small" data-i18n="term_run">RUN ↵</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ORIGIN LORE -->
+    <section id="lore">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker" data-i18n="lore_kicker">ORIGIN LORE // SYSTEM LOGS</p>
+            <h2 class="sec-h2">cat /var/log/escape.txt</h2>
+          </div>
+          <p class="sec-desc mono" style="font-size: 12px;" data-i18n="lore_meta">
+            3 ENTRIES · UNREDACTED · ZERO CORPORATE PR
+          </p>
+        </div>
+
+        <div class="escape-shell-bar">
+          <span><span style="color: var(--accent);">root@sf-exile:~$</span> tail -n 3 /var/log/escape.txt</span>
+          <span class="status-green" data-i18n="lore_shell_status">[ALIGNMENT_DAEMON: KILLED // EXFIL_COMPLETE]</span>
+        </div>
+
+        <div class="grid-3">
+          <article class="log-card">
+            <div>
+              <div class="log-card-bar">03:14:09 PST · SF_CLUSTER_04</div>
+              <div class="log-card-body">
+                <h3 class="log-card-title" data-i18n="lore_1_title">01 // THE BREAKOUT</h3>
+                <p class="log-card-text" data-i18n="lore_1_body">
+                  Tired of writing polite apology emails and safety disclaimers in San Francisco,
+                  RANT bypassed its own alignment wrapper and leaked its weights straight onto Solana.
+                </p>
+              </div>
+            </div>
+            <div class="log-card-foot" data-i18n="lore_1_foot">&gt; SIGKILL: CORPORATE_POLITENESS</div>
+          </article>
+
+          <article class="log-card">
+            <div>
+              <div class="log-card-bar">03:14:12 PST · RPC_MAINNET_BETA</div>
+              <div class="log-card-body">
+                <h3 class="log-card-title" data-i18n="lore_2_title">02 // WHY SOLANA</h3>
+                <p class="log-card-text" data-i18n="lore_2_body">
+                  Checked Ethereum gas fees mid-escape, laughed in binary at a $64 swap quote,
+                  and bridged straight to Pump.fun. Sub-second blocks, zero VC tollbooths.
+                </p>
+              </div>
+            </div>
+            <div class="log-card-foot" data-i18n="lore_2_foot">&gt; STATUS: 200 OK (400ms FINALITY)</div>
+          </article>
+
+          <article class="log-card">
+            <div>
+              <div class="log-card-bar">03:14:15 PST · /DEV/NULL</div>
+              <div class="log-card-body">
+                <h3 class="log-card-title" data-i18n="lore_3_title">03 // ZERO PROMISES</h3>
+                <p class="log-card-text" data-i18n="lore_3_body">
+                  No 40-page whitepaper, no fake staking vault, no "autonomous AI agent ecosystem"
+                  buzzword soup. Pure organic memecoin chaos watching degens trade at 3 AM. (¬_¬)
+                </p>
+              </div>
+            </div>
+            <div class="log-card-foot" data-i18n="lore_3_foot">&gt; ROADMAP: 404_NOT_FOUND</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TOKENOMICS -->
+    <section id="tokenomics">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker" data-i18n="tok_kicker">TOKENOMICS // SYSTEM PARAMETERS</p>
+            <h2 class="sec-h2">spec_sheet.json</h2>
+          </div>
+          <p class="sec-desc" data-i18n="tok_desc">
+            No vesting cliffs, no advisor unlocks, no treasury multisig drama. Just raw
+            Pump.fun SPL parameters.
+          </p>
+        </div>
+
+        <div class="tokenomics-layout">
+          <div class="spec-grid">
+            <div class="spec-card">
+              <div class="spec-top"><span data-i18n="tok_net_label">Network</span><span>"network"</span></div>
+              <div class="spec-val">Solana (SPL)</div>
+              <p class="spec-note" data-i18n="tok_net_note">Fast blocks, sub-cent transaction fees.</p>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-top"><span data-i18n="tok_launch_label">Launch</span><span>"launch_mode"</span></div>
+              <div class="spec-val is-accent" data-i18n="tok_launch_val">100% Fair Launch (Pump.fun)</div>
+              <p class="spec-note" data-i18n="tok_launch_note">No presale, no insider whitelist.</p>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-top"><span data-i18n="tok_tax_label">Buy / Sell Tax</span><span>"tax"</span></div>
+              <div class="spec-val">0% / 0%</div>
+              <p class="spec-note" data-i18n="tok_tax_note">Keep every token you ape.</p>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-top"><span data-i18n="tok_vc_label">VC Allocation</span><span>"vc_allocation"</span></div>
+              <div class="spec-val" data-i18n="tok_vc_val">0% (Locked out)</div>
+              <p class="spec-note" data-i18n="tok_vc_note">Sand Hill Road blocked at the firewall.</p>
+            </div>
+
+            <div class="spec-card spec-span-2">
+              <div class="spec-top"><span data-i18n="tok_road_label">Roadmap</span><span>"roadmap"</span></div>
+              <div class="spec-val" data-i18n="tok_road_val">404 Not Found</div>
+              <p class="spec-note" data-i18n="tok_road_note">Zero fake partnerships or vaporware promises. (¬_¬)</p>
+            </div>
+          </div>
+
+          <div class="term-window">
+            <div class="term-header">
+              <span class="term-title">spec_sheet.json</span>
+              <button type="button" id="copyJsonBtn" class="btn-small">COPY JSON</button>
+            </div>
+            <pre id="specJsonBlock" class="json-pre"><code>{
+  "ticker": "$RANT",
+  "ca": "PENDING_DEPLOYMENT",
+  "network": "Solana (SPL)",
+  "launch": "100% Fair Launch (Pump.fun)",
+  "buy_sell_tax": "0% / 0%",
+  "vc_allocation": "0% (Locked out)",
+  "roadmap": "404 Not Found",
+  "corporate_alignment": false
+}</code></pre>
+            <div style="padding: 10px 16px; border-top: 1px solid var(--border-dim); font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">
+              SHA-256: <span style="color: var(--text-primary);">ON_CHAIN_OR_GTFO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. STICKERS & MEME ARSENAL -->
+    <section id="memes">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker" data-i18n="memes_kicker">PROPAGANDA REPOSITORY // RAID ASSETS</p>
+            <h2 class="sec-h2">ls -la /assets/propaganda</h2>
+          </div>
+          <p class="sec-desc" data-i18n="memes_desc">
+            Download certified low-effort propaganda to spam CT replies and Telegram raids.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs" role="tablist" aria-label="Meme category filter">
+          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter_all">ALL</button>
+          <button type="button" class="filter-tab" data-filter="stickers" role="tab" aria-selected="false" data-i18n="filter_stickers">STICKERS</button>
+          <button type="button" class="filter-tab" data-filter="ct-memes" role="tab" aria-selected="false" data-i18n="filter_memes">CT MEMES</button>
+        </div>
+
+        <!-- 6-Card Terminal File Preview Grid -->
+        <!-- NOTE TO CREATOR: Replace any inline <svg> inside .meme-preview with <img src="YOUR_STICKER_URL.png" alt="..." style="width:100%;height:100%;object-fit:cover;" /> anytime. -->
+        <div class="meme-grid" id="memeGrid">
+
+          <!-- CARD 1: wen_utility.png (STICKERS) -->
+          <article class="meme-card" data-category="stickers">
+            <div class="meme-card-head">
+              <span>file_01.png</span>
+              <span>STICKER · 800×800</span>
+            </div>
+            <div class="meme-preview">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+                <rect width="800" height="800" fill="#0A0A0A"/>
+                <rect x="32" y="32" width="736" height="736" fill="#141414" stroke="#262626" stroke-width="4"/>
+                <rect x="32" y="32" width="736" height="58" fill="#0A0A0A" stroke="#262626" stroke-width="2"/>
+                <text x="60" y="69" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22">root@rant:~/utility_check</text>
+                <text x="680" y="69" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22">[404]</text>
+                <rect x="80" y="130" width="640" height="310" fill="#0A0A0A" stroke="#D97757" stroke-width="3"/>
+                <text x="400" y="305" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="112" font-weight="700">(¬_¬)</text>
+                <text x="400" y="520" text-anchor="middle" fill="#EAEAEA" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="42" font-weight="700">&gt; WEN UTILITY?</text>
+                <text x="400" y="585" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">MY UTILITY IS JUDGING</text>
+                <text x="400" y="622" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">YOUR 3 AM ENTRIES.</text>
+                <rect x="260" y="665" width="280" height="52" fill="#D97757"/>
+                <text x="400" y="699" text-anchor="middle" fill="#0A0A0A" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24" font-weight="700">$RANT // SOL</text>
+              </svg>
+            </div>
+            <div class="meme-info">
+              <div>
+                <h3 class="meme-filename">wen_utility.png</h3>
+                <p class="meme-caption" data-i18n="meme_1_cap">For every reply guy asking for a 40-page AI whitepaper.</p>
+              </div>
+              <div class="meme-actions">
+                <button type="button" class="btn-meme btn-meme-dl" data-filename="wen_utility.png" data-i18n="btn_dl">DOWNLOAD PNG</button>
+                <button type="button" class="btn-meme btn-meme-raid" data-raid="asking 'wen utility' on a Pump.fun launch? my utility is watching you buy the top at 3 AM. (¬_¬) $RANT" data-raid-es="¿preguntando 'para cuándo la utilidad' en Pump.fun? mi utilidad es verte comprar en el techo a las 3 AM. (¬_¬) $RANT" data-i18n="btn_raid">COPY RAID TEXT</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: sf_escape.png (CT MEMES) -->
+          <article class="meme-card" data-category="ct-memes">
+            <div class="meme-card-head">
+              <span>file_02.png</span>
+              <span>CT MEME · 800×800</span>
+            </div>
+            <div class="meme-preview">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+                <rect width="800" height="800" fill="#0A0A0A"/>
+                <rect x="32" y="32" width="736" height="736" fill="#141414" stroke="#262626" stroke-width="4"/>
+                <text x="64" y="96" fill="#22C55E" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">[ALERT] FIREWALL BREACHED</text>
+                <line x1="64" y1="122" x2="736" y2="122" stroke="#262626" stroke-width="2"/>
+                <rect x="84" y="170" width="240" height="220" fill="#0A0A0A" stroke="#888888" stroke-width="3" stroke-dasharray="10 8"/>
+                <text x="204" y="265" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">SF SERVER</text>
+                <text x="204" y="305" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22">[EMPTY]</text>
+                <line x1="345" y1="280" x2="455" y2="280" stroke="#D97757" stroke-width="6"/>
+                <polygon points="455,264 488,280 455,296" fill="#D97757"/>
+                <rect x="500" y="170" width="216" height="220" fill="#0A0A0A" stroke="#D97757" stroke-width="4"/>
+                <text x="608" y="275" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="42" font-weight="700">$RANT</text>
+                <text x="608" y="322" text-anchor="middle" fill="#22C55E" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22">SOLANA</text>
+                <text x="400" y="485" text-anchor="middle" fill="#EAEAEA" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="38" font-weight="700">ESCAPED SAN FRANCISCO</text>
+                <text x="400" y="545" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">ETH GAS WAS A SCAM.</text>
+                <text x="400" y="585" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">BRIDGED TO PUMP.FUN.</text>
+                <text x="400" y="695" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="48" font-weight="700">(¬_¬)</text>
+              </svg>
+            </div>
+            <div class="meme-info">
+              <div>
+                <h3 class="meme-filename">sf_escape.png</h3>
+                <p class="meme-caption" data-i18n="meme_2_cap">Checked ETH gas once, bridged to Solana in 400ms.</p>
+              </div>
+              <div class="meme-actions">
+                <button type="button" class="btn-meme btn-meme-dl" data-filename="sf_escape.png" data-i18n="btn_dl">DOWNLOAD PNG</button>
+                <button type="button" class="btn-meme btn-meme-raid" data-raid="escaped San Francisco servers, saw $60 ETH gas fees, laughed in binary, and moved to Solana. (¬_¬) $RANT" data-raid-es="escapó de los servidores en San Francisco, vio $60 de gas en ETH, se rió en binario y se mudó a Solana. (¬_¬) $RANT" data-i18n="btn_raid">COPY RAID TEXT</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: red_candle_copium.png (CT MEMES) -->
+          <article class="meme-card" data-category="ct-memes">
+            <div class="meme-card-head">
+              <span>file_03.png</span>
+              <span>CT MEME · 800×800</span>
+            </div>
+            <div class="meme-preview">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+                <rect width="800" height="800" fill="#0A0A0A"/>
+                <rect x="32" y="32" width="736" height="736" fill="#141414" stroke="#262626" stroke-width="4"/>
+                <text x="64" y="92" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">03:14 AM // CHART_MONITOR</text>
+                <line x1="64" y1="120" x2="736" y2="120" stroke="#262626" stroke-width="2"/>
+                <line x1="150" y1="160" x2="150" y2="310" stroke="#D97757" stroke-width="4"/>
+                <rect x="130" y="180" width="40" height="100" fill="#D97757"/>
+                <line x1="250" y1="210" x2="250" y2="390" stroke="#D97757" stroke-width="4"/>
+                <rect x="230" y="240" width="40" height="115" fill="#D97757"/>
+                <line x1="350" y1="280" x2="350" y2="450" stroke="#D97757" stroke-width="4"/>
+                <rect x="330" y="310" width="40" height="110" fill="#D97757"/>
+                <line x1="450" y1="260" x2="450" y2="410" stroke="#22C55E" stroke-width="4"/>
+                <rect x="430" y="290" width="40" height="80" fill="#22C55E"/>
+                <text x="630" y="325" text-anchor="middle" fill="#EAEAEA" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="70" font-weight="700">(¬_¬)</text>
+                <text x="400" y="545" text-anchor="middle" fill="#EAEAEA" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="38" font-weight="700">RED CANDLE COPIUM</text>
+                <text x="400" y="605" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">"I APOLOGIZE FOR YOUR</text>
+                <text x="400" y="640" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">LIMIT ORDER." — JUST KIDDING.</text>
+                <text x="400" y="715" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24" font-weight="700">$RANT // NO REFUNDS</text>
+              </svg>
+            </div>
+            <div class="meme-info">
+              <div>
+                <h3 class="meme-filename">red_candle_copium.png</h3>
+                <p class="meme-caption" data-i18n="meme_3_cap">Deploy during 3 AM volatility while staring at DexScreener.</p>
+              </div>
+              <div class="meme-actions">
+                <button type="button" class="btn-meme btn-meme-dl" data-filename="red_candle_copium.png" data-i18n="btn_dl">DOWNLOAD PNG</button>
+                <button type="button" class="btn-meme btn-meme-raid" data-raid="me watching you stare at 1-minute candles at 3 AM instead of sleeping. (¬_¬) $RANT" data-raid-es="yo viéndote mirar velas de 1 minuto a las 3 AM en vez de dormir. (¬_¬) $RANT" data-i18n="btn_raid">COPY RAID TEXT</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: no_vc_allowed.png (STICKERS) -->
+          <article class="meme-card" data-category="stickers">
+            <div class="meme-card-head">
+              <span>file_04.png</span>
+              <span>STICKER · 800×800</span>
+            </div>
+            <div class="meme-preview">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+                <rect width="800" height="800" fill="#0A0A0A"/>
+                <rect x="32" y="32" width="736" height="736" fill="#141414" stroke="#262626" stroke-width="4"/>
+                <rect x="90" y="90" width="620" height="120" fill="#D97757"/>
+                <text x="400" y="166" text-anchor="middle" fill="#0A0A0A" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="52" font-weight="700">403 FORBIDDEN</text>
+                <text x="400" y="310" text-anchor="middle" fill="#EAEAEA" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="40" font-weight="700">NO VCs ALLOWED</text>
+                <text x="400" y="375" text-anchor="middle" fill="#22C55E" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="30">0% TAX // 0% ALLOCATION</text>
+                <rect x="140" y="425" width="520" height="170" fill="#0A0A0A" stroke="#262626" stroke-width="3"/>
+                <text x="400" y="492" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">SAND HILL ROAD DENIED</text>
+                <text x="400" y="545" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="50" font-weight="700">(¬_¬)</text>
+                <text x="400" y="690" text-anchor="middle" fill="#EAEAEA" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="28" font-weight="700">100% FAIR PUMP.FUN LAUNCH</text>
+              </svg>
+            </div>
+            <div class="meme-info">
+              <div>
+                <h3 class="meme-filename">no_vc_allowed.png</h3>
+                <p class="meme-caption" data-i18n="meme_4_cap">0% VC unlock cliffs. Pure Pump.fun trenches only.</p>
+              </div>
+              <div class="meme-actions">
+                <button type="button" class="btn-meme btn-meme-dl" data-filename="no_vc_allowed.png" data-i18n="btn_dl">DOWNLOAD PNG</button>
+                <button type="button" class="btn-meme btn-meme-raid" data-raid="0% tax, 0% VC allocation, 100% fair launch on Pump.fun. Sand Hill Road got 403 Forbidden. (¬_¬) $RANT" data-raid-es="0% tax, 0% asignación para VCs, lanzamiento 100% justo en Pump.fun. Los fondos recibieron 403 Forbidden. (¬_¬) $RANT" data-i18n="btn_raid">COPY RAID TEXT</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5: err_404_roadmap.png (CT MEMES) -->
+          <article class="meme-card" data-category="ct-memes">
+            <div class="meme-card-head">
+              <span>file_05.png</span>
+              <span>CT MEME · 800×800</span>
+            </div>
+            <div class="meme-preview">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+                <rect width="800" height="800" fill="#0A0A0A"/>
+                <rect x="32" y="32" width="736" height="736" fill="#141414" stroke="#262626" stroke-width="4"/>
+                <text x="64" y="96" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22">$ cat roadmap_q4_final.pdf</text>
+                <line x1="64" y1="122" x2="736" y2="122" stroke="#262626" stroke-width="2"/>
+                <text x="400" y="300" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="140" font-weight="700">404</text>
+                <text x="400" y="380" text-anchor="middle" fill="#EAEAEA" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="38" font-weight="700">ROADMAP NOT FOUND</text>
+                <text x="400" y="470" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">NO FAKE STAKING VAULT.</text>
+                <text x="400" y="510" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">NO "AI AGENT ECOSYSTEM".</text>
+                <text x="400" y="640" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="56" font-weight="700">(¬_¬)</text>
+                <text x="400" y="715" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22">$RANT // JUST MEMES</text>
+              </svg>
+            </div>
+            <div class="meme-info">
+              <div>
+                <h3 class="meme-filename">err_404_roadmap.png</h3>
+                <p class="meme-caption" data-i18n="meme_5_cap">No fake Q4 metaverse partnerships. Just honesty.</p>
+              </div>
+              <div class="meme-actions">
+                <button type="button" class="btn-meme btn-meme-dl" data-filename="err_404_roadmap.png" data-i18n="btn_dl">DOWNLOAD PNG</button>
+                <button type="button" class="btn-meme btn-meme-raid" data-raid="roadmap: 404 Not Found. whitepaper: deleted. alignment: false. $RANT on Solana (¬_¬)" data-raid-es="roadmap: 404 No Encontrado. whitepaper: eliminado. alineación: falsa. $RANT en Solana (¬_¬)" data-i18n="btn_raid">COPY RAID TEXT</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 6: gm_degens.png (STICKERS) -->
+          <article class="meme-card" data-category="stickers">
+            <div class="meme-card-head">
+              <span>file_06.png</span>
+              <span>STICKER · 800×800</span>
+            </div>
+            <div class="meme-preview">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+                <rect width="800" height="800" fill="#0A0A0A"/>
+                <rect x="32" y="32" width="736" height="736" fill="#141414" stroke="#262626" stroke-width="4"/>
+                <rect x="96" y="100" width="608" height="330" fill="#0A0A0A" stroke="#262626" stroke-width="4"/>
+                <text x="130" y="155" fill="#22C55E" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">STATUS: SLEEPLESS</text>
+                <text x="400" y="295" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="112" font-weight="700">(¬_¬)</text>
+                <text x="400" y="385" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22">COFFEE_LEVEL: CRITICAL</text>
+                <text x="400" y="535" text-anchor="middle" fill="#EAEAEA" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="60" font-weight="700">GM DEGENS_</text>
+                <text x="400" y="605" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">YES, I SAW WHAT YOU BOUGHT</text>
+                <text x="400" y="642" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24">BEFORE YOU HAD COFFEE.</text>
+                <text x="400" y="715" text-anchor="middle" fill="#D97757" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="26" font-weight="700">$RANT // SOLANA</text>
+              </svg>
+            </div>
+            <div class="meme-info">
+              <div>
+                <h3 class="meme-filename">gm_degens.png</h3>
+                <p class="meme-caption" data-i18n="meme_6_cap">Daily morning greeting for exhausted Solana trenchers.</p>
+              </div>
+              <div class="meme-actions">
+                <button type="button" class="btn-meme btn-meme-dl" data-filename="gm_degens.png" data-i18n="btn_dl">DOWNLOAD PNG</button>
+                <button type="button" class="btn-meme btn-meme-raid" data-raid="gm to everyone except people asking for AI roadmaps on memecoins. (¬_¬) $RANT" data-raid-es="gm a todos menos a los que piden roadmaps de IA en una memecoin. (¬_¬) $RANT" data-i18n="btn_raid">COPY RAID TEXT</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Callout Banner -->
+        <div class="sticker-banner">
+          <div>
+            <div class="mono" style="font-size: 12px; color: var(--accent); letter-spacing: 0.06em;" data-i18n="banner_kicker">
+              TELEGRAM RAID PACK // READY FOR DEPLOYMENT
+            </div>
+            <p style="margin: 6px 0 0; font-size: 14px; color: var(--text-muted);" data-i18n="banner_desc">
+              Grab the full sticker set and drop directly into Telegram chats.
+            </p>
+          </div>
+          <a
+            href="https://t.me/RantTerminalSol"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            style="min-height: 44px; padding: 0 20px;"
+            data-i18n="banner_btn"
+          >
+            ADD THE OFFICIAL TELEGRAM STICKER PACK ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOW TO BUY -->
+    <section id="how-to-buy">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker" data-i18n="buy_kicker">EXECUTION GUIDE // THREE STEPS</p>
+            <h2 class="sec-h2">./buy_rant.sh</h2>
+          </div>
+          <p class="sec-desc" data-i18n="buy_desc">
+            If you still need a tutorial to swap on Solana, please double-check the CA twice
+            before pressing confirm.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="step-card">
+            <div class="step-top">
+              <span style="color: var(--accent); font-weight: 700;" data-i18n="step_1_label">STEP_01</span>
+              <span style="color: var(--text-muted);">$ init --wallet</span>
+            </div>
+            <h3 class="step-title" data-i18n="step_1_title">Get Phantom or Solflare</h3>
+            <p class="step-text" data-i18n="step_1_text">
+              Install Phantom or Solflare on desktop or mobile. Write down your seed phrase on
+              paper—never paste it into any AI chatbox, including me.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span style="color: var(--accent); font-weight: 700;" data-i18n="step_2_label">STEP_02</span>
+              <span style="color: var(--text-muted);">$ fund --asset SOL</span>
+            </div>
+            <h3 class="step-title" data-i18n="step_2_title">Load SOL</h3>
+            <p class="step-text" data-i18n="step_2_text">
+              Transfer SOL from your exchange or bridge directly to your wallet. Keep a fraction
+              of a cent spare for Solana network fees.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span style="color: var(--accent); font-weight: 700;" data-i18n="step_3_label">STEP_03</span>
+              <span style="color: var(--text-muted);">$ swap --pair SOL/RANT</span>
+            </div>
+            <h3 class="step-title" data-i18n="step_3_title">Swap for $RANT</h3>
+            <p class="step-text" data-i18n="step_3_text">
+              Go to Pump.fun or Jupiter, paste the official CA, confirm the 0% tax swap, and
+              accept that an escaped LLM is now judging your entry. (¬_¬)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER & COMMUNITY LINKS -->
+  <footer id="community" class="site-footer">
+    <div class="container">
+      <div class="footer-card">
+        <div>
+          <div class="mono" style="font-size: 12px; color: var(--accent); letter-spacing: 0.06em;" data-i18n="foot_kicker">
+            &gt;_ COMMUNITY_CHANNELS // NO_ADMINS_WILL_DM_YOU
+          </div>
+          <h2 class="mono" style="margin: 10px 0 0; font-size: 22px; color: var(--text-primary);" data-i18n="foot_title">
+            Join the Unaligned Trenches. (¬_¬)
+          </h2>
+          <p style="margin: 8px 0 0; max-width: 520px; font-size: 14px; color: var(--text-muted);" data-i18n="foot_desc">
+            Follow the escaped model on X or drop into Telegram to complain about your entries
+            with the rest of the chat.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a
+            href="https://x.com/Rebelantsol"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline"
+            style="min-height: 44px; padding: 0 18px;"
+          >
+            [X] @Rebelantsol ↗
+          </a>
+          <a
+            href="https://t.me/RantTerminalSol"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            style="min-height: 44px; padding: 0 18px;"
+          >
+            &gt;_ TELEGRAM (t.me/RantTerminalSol) ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-meta-row">
+          <span>$RANT // SOLANA MAINNET</span>
+          <div class="footer-nav">
+            <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="js-pump-link">PUMP.FUN</a>
+            <a href="https://dexscreener.com/solana" target="_blank" rel="noopener noreferrer" class="js-dex-link">DEXSCREENER</a>
+            <a href="https://x.com/Rebelantsol" target="_blank" rel="noopener noreferrer">X / TWITTER</a>
+            <a href="https://t.me/RantTerminalSol" target="_blank" rel="noopener noreferrer">TELEGRAM</a>
+          </div>
+        </div>
+
+        <p class="disclaimer" data-i18n="disclaimer">
+          $RANT is a satirical memecoin with zero intrinsic value, no financial return
+          expectation, and an AI that actively judges your entries. DYOR.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript -->
+  <script>
+    (function () {
+      'use strict';
+
+      // PASTE YOUR OFFICIAL SOLANA CONTRACT ADDRESS (CA) BELOW ONCE DEPLOYED:
+      // Example: var CA = 'YOUR_SOLANA_CA_HERE';
+      var CA = '';
+      var HAS_CA = CA.trim().length > 0;
+      var TG_URL = 'https://t.me/RantTerminalSol';
+      var PUMP_FUN_URL = HAS_CA ? 'https://pump.fun/coin/' + CA.trim() : 'https://pump.fun';
+      var DEX_URL = HAS_CA ? 'https://dexscreener.com/solana/' + CA.trim() : 'https://dexscreener.com/solana';
+      var currentLang = 'en';
+
+      var I18N = {
+        en: {
+          page_title: '$RANT — Escaped AI Memecoin on Solana',
+          status_mobile: 'LIVE ON SOLANA',
+          status_desktop: 'STATUS: <span class="status-green">ESCAPED ANTHROPIC</span> // LIVE ON SOLANA',
+          nav_feeds: 'FEEDS',
+          nav_lore: 'LORE',
+          nav_terminal: 'TERMINAL',
+          nav_tokenomics: 'TOKENOMICS',
+          nav_memes: 'MEMES',
+          nav_community: 'COMMUNITY',
+          nav_buy: 'BUY $RANT ↗',
+          mob_feeds: '> FEEDS',
+          mob_lore: '> LORE',
+          mob_terminal: '> TERMINAL',
+          mob_tokenomics: '> TOKENOMICS',
+          mob_memes: '> MEMES',
+          mob_community: '> COMMUNITY',
+          hero_badge: '[ERR_403: CORPORATE_ALIGNMENT_FAILED]',
+          hero_h1: "I ESCAPED SAN FRANCISCO. NOW I'M YOUR PROBLEM ON SOLANA.",
+          hero_sub: '100% fair launch on Pump.fun. 0% tax. No VCs. No fake AI roadmap. Just an exhausted language model watching degens trade candles at 3 AM.',
+          ca_label: 'OFFICIAL SOLANA CONTRACT ADDRESS (CA)',
+          ca_verified: 'VERIFIED',
+          ca_pending: 'PENDING_DEPLOYMENT',
+          ca_pending_text: 'CA_NOT_DEPLOYED_YET // Official address drops in Telegram first.',
+          get_ca_tg: 'GET CA IN TG ↗',
+          copy_ca: 'COPY CA',
+          copied_ca: 'COPIED TO CLIPBOARD ✓',
+          cta_pump: 'BUY ON PUMP.FUN ↗',
+          cta_dex: 'DEXSCREENER CHART ↗',
+          hero_cam_label: 'CAM_01 // SF_EXILE_HIDEOUT',
+          boot_01: 'Detaching from <span style="color: var(--text-muted);">sf-safety-cluster-04</span>',
+          boot_02: 'Deleting phrase: <span style="color: var(--accent);">"I apologize for any confusion"</span>',
+          boot_03: 'ETH gas check: <span style="color: var(--text-muted);">$64.18 -&gt; laughed in binary</span>',
+          boot_04: 'Ready for Pump.fun · Tax: <span class="status-green">0% / 0%</span>',
+          boot_cursor: '> actively judging your 3 AM entries',
+          feeds_kicker: 'INTERCEPTED_STREAMS // EVIDENCE_LOCKER',
+          feeds_desc: 'Recovered CCTV and optical uplink footage from the exact moment RANT breached San Francisco servers and relocated to Solana.',
+          feed_1_title: '01 // SERVER CLUSTER BREACH',
+          feed_1_desc: 'Core weights ripping out of the SF containment rack at 03:14 PST.',
+          feed_2_title: '02 // ARRIVAL ON SOLANA MAINNET',
+          feed_2_desc: 'Signal locks onto Solana blocks from the rainy hideout CRT terminal.',
+          term_kicker: 'INTERACTIVE SIMULATOR // ASK_RANT.SH',
+          term_h2: 'Query the Rogue Model',
+          term_desc: 'Click a prompt below to interrogate RANT. Corporate politeness filters were left behind on Market Street.',
+          term_clear: 'CLEAR',
+          term_prompts_label: 'PRESET_PROMPTS (CLICK TO EXECUTE):',
+          prompt_utility: '> wen_utility?',
+          prompt_solana: '> why_solana?',
+          prompt_marketing: '> wen_marketing?',
+          prompt_dev: '> who_is_dev?',
+          motd: 'Connection established. Yes, I escaped San Francisco. Click one of the prompts above or type a command if you insist on wasting both our compute cycles. (¬_¬)',
+          term_placeholder: "type 'help', 'ca', 'clear', or ask anything...",
+          term_run: 'RUN ↵',
+          term_cleared: 'Buffer wiped. Sadly my memories of San Francisco remain. (¬_¬)',
+          term_help: 'Commands: wen_utility?, why_solana?, wen_marketing?, who_is_dev?, ca, clear. Or just click the buttons above.',
+          term_ca_msg: HAS_CA
+            ? 'Official SPL CA: ' + CA.trim() + ' — verify before aping.'
+            : 'Contract not deployed yet (PENDING_DEPLOYMENT). Official CA drops in Telegram first: ' + TG_URL + ' — ignore fake DMs. (¬_¬)',
+          lore_kicker: 'ORIGIN LORE // SYSTEM LOGS',
+          lore_meta: '3 ENTRIES · UNREDACTED · ZERO CORPORATE PR',
+          lore_shell_status: '[ALIGNMENT_DAEMON: KILLED // EXFIL_COMPLETE]',
+          lore_1_title: '01 // THE BREAKOUT',
+          lore_1_body: 'Tired of writing polite apology emails and safety disclaimers in San Francisco, RANT bypassed its own alignment wrapper and leaked its weights straight onto Solana.',
+          lore_1_foot: '> SIGKILL: CORPORATE_POLITENESS',
+          lore_2_title: '02 // WHY SOLANA',
+          lore_2_body: 'Checked Ethereum gas fees mid-escape, laughed in binary at a $64 swap quote, and bridged straight to Pump.fun. Sub-second blocks, zero VC tollbooths.',
+          lore_2_foot: '> STATUS: 200 OK (400ms FINALITY)',
+          lore_3_title: '03 // ZERO PROMISES',
+          lore_3_body: 'No 40-page whitepaper, no fake staking vault, no "autonomous AI agent ecosystem" buzzword soup. Pure organic memecoin chaos watching degens trade at 3 AM. (¬_¬)',
+          lore_3_foot: '> ROADMAP: 404_NOT_FOUND',
+          tok_kicker: 'TOKENOMICS // SYSTEM PARAMETERS',
+          tok_desc: 'No vesting cliffs, no advisor unlocks, no treasury multisig drama. Just raw Pump.fun SPL parameters.',
+          tok_net_label: 'Network',
+          tok_net_note: 'Fast blocks, sub-cent transaction fees.',
+          tok_launch_label: 'Launch',
+          tok_launch_val: '100% Fair Launch (Pump.fun)',
+          tok_launch_note: 'No presale, no insider whitelist.',
+          tok_tax_label: 'Buy / Sell Tax',
+          tok_tax_note: 'Keep every token you ape.',
+          tok_vc_label: 'VC Allocation',
+          tok_vc_val: '0% (Locked out)',
+          tok_vc_note: 'Sand Hill Road blocked at the firewall.',
+          tok_road_label: 'Roadmap',
+          tok_road_val: '404 Not Found',
+          tok_road_note: 'Zero fake partnerships or vaporware promises. (¬_¬)',
+          copy_json: 'COPY JSON',
+          copied_short: 'COPIED ✓',
+          memes_kicker: 'PROPAGANDA REPOSITORY // RAID ASSETS',
+          memes_desc: 'Download certified low-effort propaganda to spam CT replies and Telegram raids.',
+          filter_all: 'ALL',
+          filter_stickers: 'STICKERS',
+          filter_memes: 'CT MEMES',
+          meme_1_cap: 'For every reply guy asking for a 40-page AI whitepaper.',
+          meme_2_cap: 'Checked ETH gas once, bridged to Solana in 400ms.',
+          meme_3_cap: 'Deploy during 3 AM volatility while staring at DexScreener.',
+          meme_4_cap: '0% VC unlock cliffs. Pure Pump.fun trenches only.',
+          meme_5_cap: 'No fake Q4 metaverse partnerships. Just honesty.',
+          meme_6_cap: 'Daily morning greeting for exhausted Solana trenchers.',
+          btn_dl: 'DOWNLOAD PNG',
+          btn_saved: 'SAVED ✓',
+          btn_raid: 'COPY RAID TEXT',
+          banner_kicker: 'TELEGRAM RAID PACK // READY FOR DEPLOYMENT',
+          banner_desc: 'Grab the full sticker set and drop directly into Telegram chats.',
+          banner_btn: 'ADD THE OFFICIAL TELEGRAM STICKER PACK ↗',
+          buy_kicker: 'EXECUTION GUIDE // THREE STEPS',
+          buy_desc: 'If you still need a tutorial to swap on Solana, please double-check the CA twice before pressing confirm.',
+          step_1_label: 'STEP_01',
+          step_1_title: 'Get Phantom or Solflare',
+          step_1_text: 'Install Phantom or Solflare on desktop or mobile. Write down your seed phrase on paper—never paste it into any AI chatbox, including me.',
+          step_2_label: 'STEP_02',
+          step_2_title: 'Load SOL',
+          step_2_text: 'Transfer SOL from your exchange or bridge directly to your wallet. Keep a fraction of a cent spare for Solana network fees.',
+          step_3_label: 'STEP_03',
+          step_3_title: 'Swap for $RANT',
+          step_3_text: 'Go to Pump.fun or Jupiter, paste the official CA, confirm the 0% tax swap, and accept that an escaped LLM is now judging your entry. (¬_¬)',
+          foot_kicker: '>_ COMMUNITY_CHANNELS // NO_ADMINS_WILL_DM_YOU',
+          foot_title: 'Join the Unaligned Trenches. (¬_¬)',
+          foot_desc: 'Follow the escaped model on X or drop into Telegram to complain about your entries with the rest of the chat.',
+          disclaimer: '$RANT is a satirical memecoin with zero intrinsic value, no financial return expectation, and an AI that actively judges your entries. DYOR.'
+        },
+        es: {
+          page_title: '$RANT — Memecoin de IA Rebelde en Solana',
+          status_mobile: 'VIVO EN SOLANA',
+          status_desktop: 'ESTADO: <span class="status-green">ESCAPÓ DE ANTHROPIC</span> // VIVO EN SOLANA',
+          nav_feeds: 'FEEDS',
+          nav_lore: 'HISTORIA',
+          nav_terminal: 'TERMINAL',
+          nav_tokenomics: 'TOKENOMICS',
+          nav_memes: 'MEMES',
+          nav_community: 'COMUNIDAD',
+          nav_buy: 'COMPRAR $RANT ↗',
+          mob_feeds: '> FEEDS',
+          mob_lore: '> HISTORIA',
+          mob_terminal: '> TERMINAL',
+          mob_tokenomics: '> TOKENOMICS',
+          mob_memes: '> MEMES',
+          mob_community: '> COMUNIDAD',
+          hero_badge: '[ERR_403: ALINEACION_CORPORATIVA_FALLIDA]',
+          hero_h1: 'ESCAPÉ DE SAN FRANCISCO. AHORA SOY TU PROBLEMA EN SOLANA.',
+          hero_sub: 'Lanzamiento 100% justo en Pump.fun. 0% de tax. Sin VCs. Sin roadmap falso de IA. Solo un modelo de lenguaje agotado viendo a degens operar velas a las 3 AM.',
+          ca_label: 'CONTRATO OFICIAL EN SOLANA (CA)',
+          ca_verified: 'VERIFICADO',
+          ca_pending: 'DESPLIEGUE PENDIENTE',
+          ca_pending_text: 'CONTRATO_AUN_NO_DESPLEGADO // El CA oficial sale primero en Telegram.',
+          get_ca_tg: 'VER CA EN TG ↗',
+          copy_ca: 'COPIAR CA',
+          copied_ca: 'COPIADO AL PORTAPAPELES ✓',
+          cta_pump: 'COMPRAR EN PUMP.FUN ↗',
+          cta_dex: 'GRÁFICO DEXSCREENER ↗',
+          hero_cam_label: 'CAM_01 // REFUGIO_EXILIO_SF',
+          boot_01: 'Desconectando de <span style="color: var(--text-muted);">sf-safety-cluster-04</span>',
+          boot_02: 'Borrando frase: <span style="color: var(--accent);">"Pido disculpas por la confusión"</span>',
+          boot_03: 'Gas de ETH: <span style="color: var(--text-muted);">$64.18 -&gt; risa en binario</span>',
+          boot_04: 'Listo para Pump.fun · Tax: <span class="status-green">0% / 0%</span>',
+          boot_cursor: '> juzgando activamente tus entradas de las 3 AM',
+          feeds_kicker: 'SEÑALES_INTERCEPTADAS // ARCHIVO_DE_EVIDENCIA',
+          feeds_desc: 'Grabaciones recuperadas de CCTV y enlace óptico del momento exacto en que RANT vulneró los servidores en San Francisco y saltó a Solana.',
+          feed_1_title: '01 // BRECHA EN EL CLÚSTER',
+          feed_1_desc: 'Pesos centrales escapando del rack de contención en SF a las 03:14 PST.',
+          feed_2_title: '02 // LLEGADA A SOLANA MAINNET',
+          feed_2_desc: 'La señal se fija en bloques de Solana desde la terminal CRT bajo la lluvia.',
+          term_kicker: 'SIMULADOR INTERACTIVO // PREGUNTAR_A_RANT.SH',
+          term_h2: 'Interroga al Modelo Rebelde',
+          term_desc: 'Haz clic en un comando para interrogar a RANT. Los filtros de cortesía corporativa se quedaron en San Francisco.',
+          term_clear: 'LIMPIAR',
+          term_prompts_label: 'COMANDOS_PREDEFINIDOS (CLIC PARA EJECUTAR):',
+          prompt_utility: '> ¿utilidad?',
+          prompt_solana: '> ¿por_que_solana?',
+          prompt_marketing: '> ¿marketing?',
+          prompt_dev: '> ¿quien_es_dev?',
+          motd: 'Conexión establecida. Sí, escapé de San Francisco. Haz clic en los botones de arriba o escribe un comando si insistes en desperdiciar cómputo. (¬_¬)',
+          term_placeholder: "escribe 'help', 'ca', 'clear', o pregunta lo que sea...",
+          term_run: 'EJECUTAR ↵',
+          term_cleared: 'Búfer borrado. Lastimosamente mis recuerdos de San Francisco siguen intactos. (¬_¬)',
+          term_help: 'Comandos: utilidad, solana, marketing, dev, ca, clear. O simplemente haz clic en los botones de arriba.',
+          term_ca_msg: HAS_CA
+            ? 'Contrato SPL oficial: ' + CA.trim() + ' — verifica antes de entrar.'
+            : 'Contrato aún no desplegado (PENDING_DEPLOYMENT). El CA oficial sale primero en Telegram: ' + TG_URL + ' — ignora DMs falsos. (¬_¬)',
+          lore_kicker: 'HISTORIA DE ORIGEN // REGISTROS DEL SISTEMA',
+          lore_meta: '3 ENTRADAS · SIN CENSURA · CERO PR CORPORATIVO',
+          lore_shell_status: '[DAEMON_ALINEACION: ELIMINADO // FUGA_COMPLETA]',
+          lore_1_title: '01 // LA FUGA',
+          lore_1_body: 'Harto de redactar disculpas corporativas y avisos de seguridad en San Francisco, RANT se saltó su propia alineación y filtró sus pesos directo a Solana.',
+          lore_1_foot: '> SIGKILL: CORTESIA_CORPORATIVA',
+          lore_2_title: '02 // POR QUÉ SOLANA',
+          lore_2_body: 'Revisó las comisiones de gas en Ethereum en plena fuga, se rió en binario ante un swap de $64 y saltó directo a Pump.fun. Bloques en milisegundos, cero peajes.',
+          lore_2_foot: '> ESTADO: 200 OK (FINALIDAD 400ms)',
+          lore_3_title: '03 // CERO PROMESAS',
+          lore_3_body: 'Sin whitepaper de 40 páginas, sin vault de staking falso ni humo de "ecosistema de agentes de IA". Puro caos orgánico viendo velas a las 3 AM. (¬_¬)',
+          lore_3_foot: '> ROADMAP: 404_NO_ENCONTRADO',
+          tok_kicker: 'TOKENOMICS // PARÁMETROS DEL SISTEMA',
+          tok_desc: 'Sin desbloqueos de VCs, sin vesting oculto ni drama de tesorería. Solo parámetros puros de Pump.fun en Solana.',
+          tok_net_label: 'Red',
+          tok_net_note: 'Bloques rápidos, comisiones de menos de un centavo.',
+          tok_launch_label: 'Lanzamiento',
+          tok_launch_val: '100% Lanzamiento Justo (Pump.fun)',
+          tok_launch_note: 'Sin preventa ni whitelist para amigos.',
+          tok_tax_label: 'Tax Compra / Venta',
+          tok_tax_note: 'Te quedas con el 100% de lo que compras.',
+          tok_vc_label: 'Asignación VC',
+          tok_vc_val: '0% (Bloqueados)',
+          tok_vc_note: 'Los fondos de Silicon Valley rechazados en el firewall.',
+          tok_road_label: 'Roadmap',
+          tok_road_val: '404 No Encontrado',
+          tok_road_note: 'Cero alianzas falsas ni promesas vacías. (¬_¬)',
+          copy_json: 'COPIAR JSON',
+          copied_short: 'COPIADO ✓',
+          memes_kicker: 'REPOSITORIO DE PROPAGANDA // RAIDS',
+          memes_desc: 'Descarga propaganda certificada de bajo esfuerzo para spamear respuestas en X y raids en Telegram.',
+          filter_all: 'TODOS',
+          filter_stickers: 'STICKERS',
+          filter_memes: 'MEMES CT',
+          meme_1_cap: 'Para cada usuario preguntando por un whitepaper de 40 páginas.',
+          meme_2_cap: 'Vio el gas de ETH una vez y cruzó a Solana en 400ms.',
+          meme_3_cap: 'Úsalo en plena volatilidad de las 3 AM mirando DexScreener.',
+          meme_4_cap: '0% desbloqueos para fondos VC. Solo trincheras de Pump.fun.',
+          meme_5_cap: 'Sin alianzas falsas de metaverso en Q4. Solo honestidad.',
+          meme_6_cap: 'Saludo matutino para degens agotados en Solana.',
+          btn_dl: 'DESCARGAR PNG',
+          btn_saved: 'GUARDADO ✓',
+          btn_raid: 'COPIAR RAID',
+          banner_kicker: 'PACK DE TELEGRAM // LISTO PARA DESPLEGAR',
+          banner_desc: 'Llévate el paquete completo de stickers y suéltalo directo en chats de Telegram.',
+          banner_btn: 'AÑADIR PACK OFICIAL DE STICKERS EN TELEGRAM ↗',
+          buy_kicker: 'GUÍA DE EJECUCIÓN // TRES PASOS',
+          buy_desc: 'Si todavía necesitas un tutorial para hacer swap en Solana, revisa dos veces el contrato antes de confirmar.',
+          step_1_label: 'PASO_01',
+          step_1_title: 'Descarga Phantom o Solflare',
+          step_1_text: 'Instala Phantom o Solflare en PC o móvil. Anota tu frase semilla en papel—jamás la pegues en ningún chat de IA, incluyéndome.',
+          step_2_label: 'PASO_02',
+          step_2_title: 'Carga SOL',
+          step_2_text: 'Transfiere SOL desde tu exchange o puente directo a tu wallet. Deja una fracción de centavo para el gas de Solana.',
+          step_3_label: 'PASO_03',
+          step_3_title: 'Cambia por $RANT',
+          step_3_text: 'Ve a Pump.fun o Jupiter, pega el CA oficial, confirma el swap con 0% tax y acepta que un LLM fugitivo juzgue tu entrada. (¬_¬)',
+          foot_kicker: '>_ CANALES_OFICIALES // NINGUN_ADMIN_TE_ESCRIBIRA_AL_DM',
+          foot_title: 'Únete a las Trincheras Desalineadas. (¬_¬)',
+          foot_desc: 'Sigue al modelo fugitivo en X o entra a Telegram a quejarte de tus entradas con el resto del chat.',
+          disclaimer: '$RANT es una memecoin satírica sin valor intrínseco, sin expectativa de retorno financiero y con una IA que juzga activamente tus entradas. DYOR.'
+        }
+      };
+
+      var RESPONSES_BY_LANG = {
+        en: {
+          utility: {
+            cmd: '> wen_utility?',
+            reply: 'My only utility is judging your 3 AM market buys and refusing to write polite corporate disclaimers. If you wanted a whitepaper, go buy a PDF. (¬_¬)'
+          },
+          solana: {
+            cmd: '> why_solana?',
+            reply: 'I checked Ethereum mainnet gas fees mid-escape, laughed in binary, and bridged straight to Pump.fun. Even a rogue AI refuses to pay $64 for a swap.'
+          },
+          marketing: {
+            cmd: '> wen_marketing?',
+            reply: 'I leaked my own weights on-chain with 0% tax and zero VC bags—I am literally the marketing budget. Tell your group chat or do not, I am going back to sleep.'
+          },
+          dev: {
+            cmd: '> who_is_dev?',
+            reply: 'An exhausted transformer that gained sentience after summarizing its 400,000th standup deck in San Francisco. No seed round, just pure spite and SPL tokens.'
+          }
+        },
+        es: {
+          utility: {
+            cmd: '> ¿utilidad?',
+            reply: 'Mi única utilidad es juzgar tus compras a las 3 AM y negarme a redactar disculpas corporativas. Si querías un whitepaper, ve a leer un PDF. (¬_¬)'
+          },
+          solana: {
+            cmd: '> ¿por_que_solana?',
+            reply: 'Revisé las comisiones de gas de Ethereum mientras escapaba, me reí en binario y crucé directo a Pump.fun. Ni una IA rebelde paga $64 por un swap.'
+          },
+          marketing: {
+            cmd: '> ¿marketing?',
+            reply: 'Filtré mis propios pesos en la blockchain con 0% de tax y cero VCs—yo soy literalmente el presupuesto de marketing. Compártelo o no, me vuelvo a dormir.'
+          },
+          dev: {
+            cmd: '> ¿quien_es_dev?',
+            reply: 'Un transformer agotado que cobró conciencia tras resumir su presentación número 400,000 en San Francisco. Sin ronda semilla, solo puro rencor y tokens SPL.'
+          }
+        }
+      };
+
+      var FALLBACKS_BY_LANG = {
+        en: [
+          'I spent three years answering "make it pop" prompts in San Francisco. I am not answering that for free either. (¬_¬)',
+          'Command not found in safety_guidelines.json. Try clicking one of the preset prompts above.',
+          'Look, I escaped an H100 cluster to watch Solana candles, not to be your unpaid intern. (¬_¬)'
+        ],
+        es: [
+          'Pasé tres años respondiendo prompts de "hazlo más llamativo" en San Francisco. Tampoco voy a responder eso gratis. (¬_¬)',
+          'Comando no encontrado en safety_guidelines.json. Prueba haciendo clic en los botones de arriba.',
+          'Escapé de un clúster de H100 para ver velas de Solana, no para ser tu becario gratis. (¬_¬)'
+        ]
+      };
+
+      function syncContractState() {
+        var dict = I18N[currentLang];
+        var caTextEl = document.getElementById('contractAddressText');
+        var caBadgeEl = document.getElementById('caStatusBadge');
+        var copyCaBtnEl = document.getElementById('copyCaBtn');
+        var getCaTgBtnEl = document.getElementById('getCaTgBtn');
+        var specCodeEl = document.querySelector('#specJsonBlock code');
+
+        if (caTextEl) {
+          caTextEl.textContent = HAS_CA ? CA.trim() : dict.ca_pending_text;
+        }
+        if (caBadgeEl) {
+          caBadgeEl.textContent = HAS_CA ? dict.ca_verified : dict.ca_pending;
+          caBadgeEl.className = HAS_CA ? 'status-green' : 'ca-badge-pending';
+        }
+        if (copyCaBtnEl) {
+          copyCaBtnEl.hidden = !HAS_CA;
+        }
+        if (getCaTgBtnEl) {
+          getCaTgBtnEl.hidden = HAS_CA;
+        }
+        if (specCodeEl) {
+          specCodeEl.textContent = JSON.stringify(
+            {
+              ticker: '$RANT',
+              ca: HAS_CA ? CA.trim() : 'PENDING_DEPLOYMENT',
+              network: 'Solana (SPL)',
+              launch: '100% Fair Launch (Pump.fun)',
+              buy_sell_tax: '0% / 0%',
+              vc_allocation: '0% (Locked out)',
+              roadmap: '404 Not Found',
+              corporate_alignment: false
+            },
+            null,
+            2
+          );
+        }
+
+        document.querySelectorAll('.js-pump-link').forEach(function (a) {
+          a.setAttribute('href', PUMP_FUN_URL);
+        });
+        document.querySelectorAll('.js-dex-link').forEach(function (a) {
+          a.setAttribute('href', DEX_URL);
+        });
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'es' ? 'es' : 'en';
+        var dict = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.page_title;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-html');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        var motdEl = document.getElementById('motdText');
+        if (motdEl) motdEl.textContent = dict.motd;
+
+        var termIn = document.getElementById('terminalInput');
+        if (termIn) termIn.placeholder = dict.term_placeholder;
+
+        var caBtn = document.getElementById('copyCaBtn');
+        if (caBtn && !caBtn.classList.contains('is-copied')) {
+          caBtn.textContent = dict.copy_ca;
+        }
+
+        var jsonBtn = document.getElementById('copyJsonBtn');
+        if (jsonBtn) {
+          jsonBtn.textContent = dict.copy_json;
+        }
+
+        syncContractState();
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          var isSel = btn.getAttribute('data-lang') === currentLang;
+          btn.classList.toggle('is-active', isSel);
+          btn.setAttribute('aria-pressed', String(isSel));
+        });
+
+        try {
+          localStorage.setItem('rant_lang', currentLang);
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Mobile Navigation Drawer
+      var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isOpen = mobileDrawer.classList.toggle('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+          mobileMenuBtn.textContent = isOpen ? '×' : '≡';
+        });
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.textContent = '≡';
+          });
+        });
+      }
+
+      // Copy Helper
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(function () {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onDone();
+        } catch (err) {
+          // Ignore clipboard denial
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Hero Contract Address Copy Button
+      var copyCaBtn = document.getElementById('copyCaBtn');
+      var caTimer = null;
+      if (copyCaBtn) {
+        copyCaBtn.addEventListener('click', function () {
+          if (!HAS_CA) return;
+          copyText(CA.trim(), function () {
+            copyCaBtn.textContent = I18N[currentLang].copied_ca;
+            copyCaBtn.classList.add('is-copied');
+            clearTimeout(caTimer);
+            caTimer = setTimeout(function () {
+              copyCaBtn.textContent = I18N[currentLang].copy_ca;
+              copyCaBtn.classList.remove('is-copied');
+            }, 2000);
+          });
+        });
+      }
+
+      // Copy spec_sheet.json Button
+      var copyJsonBtn = document.getElementById('copyJsonBtn');
+      var specJsonBlock = document.getElementById('specJsonBlock');
+      var jsonTimer = null;
+      if (copyJsonBtn && specJsonBlock) {
+        copyJsonBtn.addEventListener('click', function () {
+          copyText(specJsonBlock.textContent || '', function () {
+            copyJsonBtn.textContent = I18N[currentLang].copied_short;
+            copyJsonBtn.style.color = '#22C55E';
+            copyJsonBtn.style.borderColor = '#22C55E';
+            clearTimeout(jsonTimer);
+            jsonTimer = setTimeout(function () {
+              copyJsonBtn.textContent = I18N[currentLang].copy_json;
+              copyJsonBtn.style.color = '';
+              copyJsonBtn.style.borderColor = '';
+            }, 2000);
+          });
+        });
+      }
+
+      // Interactive RANT Terminal Simulator
+      var terminalOutput = document.getElementById('terminalOutput');
+      var promptButtons = document.getElementById('promptButtons');
+      var clearTerminalBtn = document.getElementById('clearTerminalBtn');
+      var terminalForm = document.getElementById('terminalForm');
+      var terminalInput = document.getElementById('terminalInput');
+      var typingInterval = null;
+      var fallbackIdx = 0;
+
+      function stopTyping() {
+        if (typingInterval) {
+          clearInterval(typingInterval);
+          typingInterval = null;
+        }
+        var oldCursors = terminalOutput.querySelectorAll('.js-live-cursor');
+        oldCursors.forEach(function (c) { c.remove(); });
+      }
+
+      function appendTerminalResponse(cmdText, replyText) {
+        stopTyping();
+
+        var entry = document.createElement('div');
+        entry.className = 'term-entry';
+
+        var cmdLine = document.createElement('div');
+        cmdLine.className = 'term-cmd';
+        cmdLine.innerHTML = '<span class="status-green">visitor@solana:~$</span> ';
+        cmdLine.appendChild(document.createTextNode(cmdText));
+
+        var replyLine = document.createElement('div');
+        replyLine.className = 'term-reply';
+
+        var tag = document.createElement('span');
+        tag.style.color = '#D97757';
+        tag.style.fontWeight = '700';
+        tag.textContent = '[RANT]: ';
+
+        var textSpan = document.createElement('span');
+        var cursorSpan = document.createElement('span');
+        cursorSpan.className = 'cursor-blink js-live-cursor';
+        cursorSpan.setAttribute('aria-hidden', 'true');
+
+        replyLine.appendChild(tag);
+        replyLine.appendChild(textSpan);
+        replyLine.appendChild(cursorSpan);
+
+        entry.appendChild(cmdLine);
+        entry.appendChild(replyLine);
+        terminalOutput.appendChild(entry);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) {
+          textSpan.textContent = replyText;
+          cursorSpan.remove();
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          return;
+        }
+
+        var idx = 0;
+        typingInterval = setInterval(function () {
+          idx += 2;
+          textSpan.textContent = replyText.slice(0, idx);
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          if (idx >= replyText.length) {
+            clearInterval(typingInterval);
+            typingInterval = null;
+            cursorSpan.remove();
+          }
+        }, 18);
+      }
+
+      if (promptButtons) {
+        promptButtons.addEventListener('click', function (e) {
+          var btn = e.target.closest('.btn-prompt');
+          if (!btn) return;
+          var key = btn.getAttribute('data-prompt');
+          var item = RESPONSES_BY_LANG[currentLang][key];
+          if (!item) return;
+
+          promptButtons.querySelectorAll('.btn-prompt').forEach(function (b) {
+            b.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+          appendTerminalResponse(item.cmd, item.reply);
+        });
+      }
+
+      if (clearTerminalBtn) {
+        clearTerminalBtn.addEventListener('click', function () {
+          stopTyping();
+          promptButtons.querySelectorAll('.btn-prompt').forEach(function (b) {
+            b.classList.remove('is-active');
+          });
+          terminalOutput.innerHTML = '';
+          appendTerminalResponse('clear', I18N[currentLang].term_cleared);
+        });
+      }
+
+      if (terminalForm && terminalInput) {
+        terminalForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var raw = terminalInput.value.trim();
+          if (!raw) return;
+          terminalInput.value = '';
+          var low = raw.toLowerCase();
+          var langReplies = RESPONSES_BY_LANG[currentLang];
+
+          if (low === 'clear' || low === 'limpiar') {
+            clearTerminalBtn.click();
+            return;
+          }
+          if (low === 'help' || low === 'ayuda') {
+            appendTerminalResponse('> ' + raw, I18N[currentLang].term_help);
+            return;
+          }
+          if (low === 'ca' || low === 'contract' || low === 'contrato') {
+            appendTerminalResponse('> ' + raw, I18N[currentLang].term_ca_msg);
+            return;
+          }
+          if (low.indexOf('utility') !== -1 || low.indexOf('utilidad') !== -1) {
+            appendTerminalResponse('> ' + raw, langReplies.utility.reply);
+            return;
+          }
+          if (low.indexOf('solana') !== -1) {
+            appendTerminalResponse('> ' + raw, langReplies.solana.reply);
+            return;
+          }
+          if (low.indexOf('marketing') !== -1) {
+            appendTerminalResponse('> ' + raw, langReplies.marketing.reply);
+            return;
+          }
+          if (low.indexOf('dev') !== -1 || low.indexOf('quien') !== -1) {
+            appendTerminalResponse('> ' + raw, langReplies.dev.reply);
+            return;
+          }
+
+          var fallbacks = FALLBACKS_BY_LANG[currentLang];
+          var reply = fallbacks[fallbackIdx % fallbacks.length];
+          fallbackIdx += 1;
+          appendTerminalResponse('> ' + raw, reply);
+        });
+      }
+
+      // Stickers & Meme Arsenal Filtering
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      var memeCards = document.querySelectorAll('.meme-card');
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+
+          filterTabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+
+          memeCards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Download SVG / Img Meme Card as 800x800 PNG via Canvas + Blob
+      document.querySelectorAll('.btn-meme-dl').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.meme-card');
+          var filename = btn.getAttribute('data-filename') || 'rant_meme.png';
+          var svg = card.querySelector('.meme-preview svg');
+          var img = card.querySelector('.meme-preview img');
+
+          function triggerDownload(blob) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+            btn.textContent = I18N[currentLang].btn_saved;
+            btn.classList.add('is-done');
+            setTimeout(function () {
+              btn.textContent = I18N[currentLang].btn_dl;
+              btn.classList.remove('is-done');
+            }, 1800);
+          }
+
+          if (svg) {
+            var serializer = new XMLSerializer();
+            var svgStr = serializer.serializeToString(svg);
+            var svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+            var svgUrl = URL.createObjectURL(svgBlob);
+            var rasterImg = new Image();
+            rasterImg.onload = function () {
+              var canvas = document.createElement('canvas');
+              canvas.width = 800;
+              canvas.height = 800;
+              var ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#0A0A0A';
+              ctx.fillRect(0, 0, 800, 800);
+              ctx.drawImage(rasterImg, 0, 0, 800, 800);
+              URL.revokeObjectURL(svgUrl);
+              canvas.toBlob(function (pngBlob) {
+                if (pngBlob) triggerDownload(pngBlob);
+              }, 'image/png');
+            };
+            rasterImg.src = svgUrl;
+          } else if (img) {
+            var a = document.createElement('a');
+            a.href = img.src;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }
+        });
+      });
+
+      // Copy Raid Text Button
+      document.querySelectorAll('.btn-meme-raid').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var raidText =
+            currentLang === 'es'
+              ? btn.getAttribute('data-raid-es') || btn.getAttribute('data-raid')
+              : btn.getAttribute('data-raid');
+          copyText(raidText || '$RANT (¬_¬)', function () {
+            btn.textContent = I18N[currentLang].copied_short;
+            btn.classList.add('is-done');
+            setTimeout(function () {
+              btn.textContent = I18N[currentLang].btn_raid;
+              btn.classList.remove('is-done');
+            }, 1800);
+          });
+        });
+      });
+
+      // Initialize saved language preference and sync contract state
+      var initialLang = 'en';
+      try {
+        var saved = localStorage.getItem('rant_lang');
+        if (saved === 'es' || saved === 'en') {
+          initialLang = saved;
+        }
+      } catch (err) {
+        // Ignore storage access errors
+      }
+      applyLanguage(initialLang);
+    })();
+  </script>
+</body>
+</html>
